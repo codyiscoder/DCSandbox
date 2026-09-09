@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using GorillaLocomotion;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,9 +8,15 @@ namespace DCSandbox.UI;
 internal class DebugGUI : MonoBehaviour
 {
     private bool GUIEnabled = true;
-    private int lyr = LayerMask.NameToLayer("Gorilla Head");
+    private int lyr;
 
     private List<GameObject> spawnedItems = new();
+
+    private void Awake()
+    {
+        lyr = GTPlayer.Instance.locomotionEnabledLayers;
+        lyr |= 1 << 8;
+    }
 
     private void Update()
     {

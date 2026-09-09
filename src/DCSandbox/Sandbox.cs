@@ -7,16 +7,16 @@ namespace DCSandbox;
 
 public class Sandbox
 {
-    public string Name;
+    public string Name = "Unnamed";
     public bool HasRigidBody;
     public PrimitiveType? Primitive;
     public GameObject Prefab;
+    public Type script;
+    public string type = "objects";
 
     public Material material;
     public Shader shader = Shader.Find("GorillaTag/UberShader");
     public Color color = new Color(.1f, .1f, .1f);
-
-    public Type script;
 }
 
 public static class SandboxItems
@@ -59,7 +59,8 @@ public static class SandboxItems
             Name = "Nuke",
             Prefab = AssetUtils.Load<GameObject>(Plugin.bundle, "Nuke"),
             HasRigidBody = true,
-            script = typeof(NukeScript)
+            script = typeof(NukeScript),
+            type = "weapons"
         },
 
         // fix ROT
@@ -67,14 +68,8 @@ public static class SandboxItems
         {
             Name = "Revolver",
             Prefab = AssetUtils.Load<GameObject>(Plugin.bundle, "revolver"),
-            script = typeof(RevolverScript)
-        },
-
-        new Sandbox
-        {
-            Name = "Trampoline",
-            Prefab = AssetUtils.Load<GameObject>(Plugin.bundle, "trampoline"),
-            script = typeof(TrampolineScript)
+            script = typeof(RevolverScript),
+            type = "weapons"
         },
     };
 }
