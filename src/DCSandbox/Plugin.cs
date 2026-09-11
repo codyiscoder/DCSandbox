@@ -1,6 +1,7 @@
 ﻿using BepInEx;
 using DCSandbox.Patches;
 using DCSandbox.UI;
+using DCSandbox.Tools;
 using HarmonyLib;
 using UnityEngine;
 using static DCSandbox.Constants;
@@ -14,9 +15,10 @@ public class Plugin : BaseUnityPlugin
 
     private void Awake()
     {
-        Harmony.CreateAndPatchAll(typeof(Plugin));
+        Harmony harmony = new(GUID);
+        harmony.PatchAll();
 
-        bundle = AssetUtils.LoadBundle("DCSandbox.Assets.sandbox");
+        bundle = DCAssetUtils.LoadBundle("DCSandbox.Assets.sandbox");
         GorillaTagger.OnPlayerSpawned(PlayerSpawned);
     }
 
@@ -34,7 +36,7 @@ public static class Constants
 {
     public const string
         PluginName = "DCSandbox",
-        PluginVersion = "0.0.2",
+        PluginVersion = "0.0.3",
         Author = "developercody";
 
     public const string GUID = $"net.{Author}.{PluginName}";

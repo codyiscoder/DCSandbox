@@ -13,20 +13,19 @@ namespace DCSandbox.Patches;
 // said i can use this code in my mod, please reach out to me if im mistaken.
 // all love
 
-// fyi, probably shouldnt be a monobehaviour but i dont care enough to change it rn, straight copied and pasted (minor changes tho) 🥰
+// probably shouldnt be a monobehaviour but i dont care enough to change it rn, straight copied and pasted (minor changes tho) 🥰
 internal class GorillaQuitBoxPatch : MonoBehaviour
 {
-    static Vector3 spawnPos;
-    static Quaternion spawnRot;
-    static bool spawnSet;
+    public static bool spawnSet;
+    public static Vector3 spawnPos;
+    public static Quaternion spawnRot;
 
-    void Awake() => 
-        GorillaTagger.OnPlayerSpawned(() =>
-        {
-            spawnPos = GTPlayer.Instance.transform.position;
-            spawnRot = GTPlayer.Instance.transform.rotation;
-            spawnSet = true;
-        });
+    private void Start()
+    {
+        spawnPos = GTPlayer.Instance.transform.position;
+        spawnRot = GTPlayer.Instance.transform.rotation;
+        spawnSet = true;
+    }
 
     public static async Task OnQuitBox()
     {
@@ -41,18 +40,18 @@ internal class GorillaQuitBoxPatch : MonoBehaviour
 
         GTPlayer.Instance.TeleportTo(spawnPos, spawnRot, false, false);
     }
+}
 
-    class THEGorillaQuitBoxPatch
+[HarmonyPatch(typeof(GorillaQuitBox), nameof(GorillaQuitBox.OnBoxTriggered))]
+class THEGorillaQuitBoxPatch
+{
+    [HarmonyPrefix]
+    static bool Prefix()
     {
-        [HarmonyPatch(typeof(GorillaQuitBox), nameof(GorillaQuitBox.OnBoxTriggered))]
-        [HarmonyPrefix]
-        static bool Prefix()
-        {
-            if (!spawnSet)
-                return true;
+        if (!GorillaQuitBoxPatch.spawnSet)
+            return true;
 
-            _ = OnQuitBox();
-            return false;
-        }
+        _ = GorillaQuitBoxPatch.OnQuitBox();
+        return false;
     }
 }

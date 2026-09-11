@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace DCSandbox.Scripts;
 
-internal class RevolverScript : MonoBehaviour
+internal class GunScript : MonoBehaviour
 {
     private AudioSource audioSource;
 

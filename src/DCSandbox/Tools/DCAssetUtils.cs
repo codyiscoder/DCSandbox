@@ -2,9 +2,9 @@
 using System.Reflection;
 using UnityEngine;
 
-namespace DCSandbox;
+namespace DCSandbox.Tools;
 
-public static class AssetUtils
+public static class DCAssetUtils
 {
     public static AssetBundle LoadBundle(string resourceName)
     {
