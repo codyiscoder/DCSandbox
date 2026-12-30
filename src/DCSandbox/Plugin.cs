@@ -36,8 +36,8 @@ public static class Constants
 {
     public const string
         PluginName = "DCSandbox",
-        PluginVersion = "0.0.3",
-        Author = "developercody";
+        PluginVersion = "0.0.4",
+        Author = "frog";
 
     public const string GUID = $"net.{Author}.{PluginName}";
 }

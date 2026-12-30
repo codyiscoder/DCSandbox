@@ -17,7 +17,7 @@ internal class BombScript : MonoBehaviour
 
     private void Update()
     {
-        if (!isIfTouch && !exploded && ControllerInputPoller.instance.rightControllerSecondaryButton || !isIfTouch && !exploded && Keyboard.current.kKey.wasPressedThisFrame)
+        if (!isIfTouch && !exploded && ControllerInputPoller.instance.rightControllerSecondaryButton)
             Explode();
     }
 
@@ -33,11 +33,8 @@ internal class BombScript : MonoBehaviour
     {
         exploded = true;
 
-        AudioSource.PlayClipAtPoint(
-            audioSource.clip,
-            transform.position,
-            audioSource.volume
-        );
+        if (audioSource && audioSource.clip)
+            AudioSource.PlayClipAtPoint(audioSource.clip, transform.position, audioSource.volume);
 
         Collider[] colliders = Physics.OverlapSphere(transform.position, Radius);
 

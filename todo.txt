@@ -1,1 +1,6 @@
-# 
+# TODO
+- make menu for VR
+- fix bomb sounds
+- fix sword
+- fix sizes
+- configure revolver position & rotation for the hand
